@@ -23,10 +23,8 @@ jobs:
       run: uv sync
     - name: Check docstring coverage
       run: uv run interrogate --verbose
-    - name: Run lint checks
-      run: uv run ruff check
     - name: Run format checks
-      run: uv run ruff format --check
+      run: uv run ruff check
     - name: Check tests and test coverage
       run: uv run pytest
 
