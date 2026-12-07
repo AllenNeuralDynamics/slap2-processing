@@ -23,3 +23,4 @@ class Step(StrEnum):
     SOURCE_EXTRACTION = "source_extraction"
     QC = "qc"
     NWB = "nwb"
+    PLACEHOLDER = "placeholder"

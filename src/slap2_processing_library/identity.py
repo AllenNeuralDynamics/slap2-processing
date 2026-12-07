@@ -3,7 +3,7 @@
 from importlib.metadata import version
 
 LIBRARY_DISTRIBUTION = "slap2-processing-library"
-LIBRARY_URL = "https://github.com/AllenNeuralDynamics/slap2-processing-library"
+LIBRARY_URL = "https://github.com/AllenNeuralDynamics/slap2-processing"
 
 
 def library_version() -> str:
