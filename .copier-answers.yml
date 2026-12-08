@@ -6,12 +6,12 @@ initial_version: 0.0.0
 level_of_support: Supported
 max_python_target_version: '3.13'
 min_python_target_version: '3.12'
-package_name: slap2_processing_library
+package_name: slap2_processing
 project_created_date: '2026-09-30'
 project_description: 'SLAP2 processing library: file conversion, motion correction,
     annotation, source extraction, QC, and NWB packaging for SLAP2 two-photon imaging'
-project_name: slap2-processing-library
-project_url: https://github.com/AllenNeuralDynamics/slap2-processing-library
+project_name: slap2-processing
+project_url: https://github.com/AllenNeuralDynamics/slap2-processing
 release_type: GitHub
 repo_visibility: internal
 template_type: library-template

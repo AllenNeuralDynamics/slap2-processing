@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from slap2_processing_library.smoke_test import core
-from slap2_processing_library.smoke_test.job import main
+from slap2_processing.smoke_test import core
+from slap2_processing.smoke_test.job import main
 
 
 def run_smoke_test(tmp_path: Path, *args: str) -> dict:
@@ -38,7 +38,7 @@ def test_writes_manifest(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
 
     assert manifest["inputs"] == ["session/data_description.json"]
     assert manifest["resources"]["cpus"] >= 1
-    assert set(manifest["versions"]) == {"slap2-processing-library", "giant-python", "torch"}
+    assert set(manifest["versions"]) == {"slap2-processing", "giant-python", "torch"}
     log = json.loads(capsys.readouterr().out.splitlines()[0])
     assert log["event"] == "resources"
     assert log["cpus"] == manifest["resources"]["cpus"]

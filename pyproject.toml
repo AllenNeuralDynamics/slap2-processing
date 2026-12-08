@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "slap2-processing-library"
+name = "slap2-processing"
 description = "SLAP2 processing library: file conversion, motion correction, annotation, source extraction, QC, and NWB packaging for SLAP2 two-photon imaging"
 license = "MIT"
 requires-python = ">=3.12,<3.14"
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-slap2-smoke-test = "slap2_processing_library.smoke_test.job:main"
+slap2-smoke-test = "slap2_processing.smoke_test.job:main"
 
 [dependency-groups]
 dev = [
@@ -43,7 +43,7 @@ docs = { requires-python = ">=3.12" }
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/slap2_processing_library"]
+packages = ["src/slap2_processing"]
 
 [tool.pytest.ini_options]
 addopts = [

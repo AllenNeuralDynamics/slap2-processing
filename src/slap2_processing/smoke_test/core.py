@@ -10,7 +10,7 @@ from pathlib import Path
 import giant_python
 import torch
 
-from slap2_processing_library.smoke_test.settings import SmokeTestSettings
+from slap2_processing.smoke_test.settings import SmokeTestSettings
 
 CGROUP_MEMORY_LIMITS = (
     Path("/sys/fs/cgroup/memory.max"),
@@ -122,7 +122,7 @@ def run(settings: SmokeTestSettings) -> None:
         "inputs": inputs,
         "resources": resources,
         "versions": {
-            "slap2-processing-library": version("slap2-processing-library"),
+            "slap2-processing": version("slap2-processing"),
             "giant-python": giant_python.__version__,
             "torch": torch.__version__,
         },
