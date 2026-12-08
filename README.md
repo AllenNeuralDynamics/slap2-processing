@@ -1,4 +1,4 @@
-# slap2-processing-library
+# slap2-processing
 
 ![Version](https://img.shields.io/badge/version-0.0.0-black)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)

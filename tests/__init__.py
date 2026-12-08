@@ -1,1 +1,1 @@
-"""Tests for slap2_processing_library."""
+"""Tests for slap2_processing."""
