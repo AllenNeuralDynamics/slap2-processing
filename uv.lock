@@ -1737,6 +1737,7 @@ source = { editable = "." }
 dependencies = [
     { name = "giant-python" },
     { name = "pydantic-settings" },
+    { name = "torch" },
 ]
 
 [package.dev-dependencies]
@@ -1754,6 +1755,7 @@ docs = [
 requires-dist = [
     { name = "giant-python", git = "https://github.com/AllenNeuralDynamics/GIAnT-Python.git?rev=v0.1.14" },
     { name = "pydantic-settings", specifier = ">=2.6,<3" },
+    { name = "torch" },
 ]
 
 [package.metadata.requires-dev]
