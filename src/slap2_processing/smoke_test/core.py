@@ -156,9 +156,9 @@ def nvidia_smi() -> list[str]:
 def detect_resources() -> dict:
     """Describe the CPUs, memory and GPUs available to this process.
 
-    ``environment`` holds what the scheduler allocated (``CO_CPUS`` and ``CO_MEMORY``
-    from the pipeline, SLURM and AWS Batch variables); the other fields are what the
-    process can see and what the container enforces.
+    ``environment`` and ``ecs_task_limits`` hold what the scheduler allocated
+    (``CO_CPUS`` and ``CO_MEMORY`` from the pipeline, SLURM and AWS Batch variables);
+    the other fields are what the process can see and what the container enforces.
 
     Returns
     -------
