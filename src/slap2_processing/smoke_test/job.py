@@ -2,8 +2,8 @@
 
 from collections.abc import Sequence
 
-from slap2_processing_library.smoke_test.core import run
-from slap2_processing_library.smoke_test.settings import SmokeTestSettings
+from slap2_processing.smoke_test.core import run
+from slap2_processing.smoke_test.settings import SmokeTestSettings
 
 
 def main(argv: Sequence[str] | None = None) -> None:

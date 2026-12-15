@@ -10,3 +10,4 @@ class SmokeTestSettings(BaseSettings):
 
     input_dir: Path = Path("/data")
     output_dir: Path = Path("/results")
+    require_gpu: bool = False
