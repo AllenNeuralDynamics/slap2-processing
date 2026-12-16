@@ -1,6 +1,7 @@
 """Preprocessing steps for SLAP2 data"""
 
 from pathlib import Path
+from typing import Sequence
 
 from giant_python.pipeline import build_trial_table_slap2
 
@@ -9,7 +10,7 @@ from slap2_processing.preprocessing.settings import PreprocessingSettings
 TRIAL_TABLE_FILENAME = "trial_table.h5"
 
 
-def build_trials(settings: PreprocessingSettings) -> None:
+def _build_trials(settings: PreprocessingSettings) -> None:
     """Builds a trials table (.h5) from raw SLAP2 .dat files
 
     Parameters:
@@ -39,3 +40,13 @@ def build_trials(settings: PreprocessingSettings) -> None:
         raise FileNotFoundError(
             f"Expected trial table file {trial_table_path} was not found in the output directory"
         )
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Run the preprocessing step from command-line arguments.
+
+    Parameters
+    ----------
+    argv : sequence of str, optional
+        Arguments such as ``["--input_dir=input"]``. Defaults to ``sys.argv[1:]``.
+    """
+    _build_trials(PreprocessingSettings(_cli_parse_args=True if argv is None else list(argv)))
