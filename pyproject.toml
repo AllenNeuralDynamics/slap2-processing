@@ -24,6 +24,7 @@ dependencies = [
 
 [project.scripts]
 slap2-smoke-test = "slap2_processing.smoke_test.job:main"
+build-trials = "slap2_processing.preprocessing.trials_table:main"
 
 [dependency-groups]
 dev = [
