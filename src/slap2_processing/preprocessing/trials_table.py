@@ -1,11 +1,11 @@
 """Preprocessing steps for SLAP2 data"""
 
-from pathlib import Path
 from typing import Sequence
 
 from giant_python.pipeline import build_trial_table_slap2
 
 from slap2_processing.preprocessing.settings import PreprocessingSettings
+
 
 TRIAL_TABLE_FILENAME = "trial_table.h5"
 
@@ -13,27 +13,23 @@ TRIAL_TABLE_FILENAME = "trial_table.h5"
 def _build_trials(settings: PreprocessingSettings) -> None:
     """Builds a trials table (.h5) from raw SLAP2 .dat files
 
-    Parameters:
-        settings (PreprocessingSettings): Preprocessing settings containing input and output paths.
+    Parameters
+    ----------
+    settings : PreprocessingSettings
+        Preprocessing settings containing input and output paths.
 
-    Raises:
-        ValueError: If the returned trial table does not reference the configured
-            input/output directories.
-        FileNotFoundError: If the trial table file was not written to the output directory.
+    Raises
+    ------
+    FileNotFoundError
+        If no .dat files are found in the input directory, or if
+        trial_table.h5 was not written to the output directory.
     """
-    trial_table = build_trial_table_slap2(settings.input_dir, settings.output_dir, max_duration=settings.max_duration)
+    dat_files = list(settings.input_dir.glob("**/*.dat"))
+    if not dat_files:
+        raise FileNotFoundError(f"No directory containing .dat files was found in {settings.input_dir}")
+    dat_dir = dat_files[0].parent
 
-    datadr = Path(trial_table["datadr"])
-    if datadr != settings.input_dir:
-        raise ValueError(
-            f"Trial table datadr {datadr} does not match settings.input_dir {settings.input_dir}"
-        )
-
-    savedr = Path(trial_table["savedr"])
-    if savedr != settings.output_dir:
-        raise ValueError(
-            f"Trial table savedr {savedr} does not match settings.output_dir {settings.output_dir}"
-        )
+    build_trial_table_slap2(dat_dir, settings.output_dir, max_duration_s=settings.max_duration)
 
     trial_table_path = settings.output_dir / TRIAL_TABLE_FILENAME
     if not trial_table_path.is_file():
