@@ -10,7 +10,18 @@ from slap2_processing.preprocessing.trials_table import TRIAL_TABLE_FILENAME, ma
 
 @pytest.fixture
 def dat_dir(tmp_path: Path) -> Path:
-    """Create ``input/slap2/dynamic_data`` holding a ``.dat`` file."""
+    """Create input/slap2/dynamic_data holding a .dat file.
+
+    Parameters
+    ----------
+    tmp_path : Path
+        Test directory.
+
+    Returns
+    -------
+    Path
+        The directory containing the .dat file.
+    """
     path = tmp_path / "input" / "slap2" / "dynamic_data"
     path.mkdir(parents=True)
     (path / "acquisition.dat").write_bytes(b"")
@@ -18,7 +29,15 @@ def dat_dir(tmp_path: Path) -> Path:
 
 
 def run_main(tmp_path: Path, *args: str) -> None:
-    """Run the entry point on ``tmp_path / 'input'`` with output to ``tmp_path / 'output'``."""
+    """Run the main entry point.
+
+    Parameters
+    ----------
+    tmp_path : Path
+        Test directory.
+    *args : str
+        Extra command-line arguments.
+    """
     main([f"--input_dir={tmp_path / 'input'}", f"--output_dir={tmp_path / 'output'}", *args])
 
 
@@ -28,7 +47,18 @@ def test_builds_trial_table_from_dat_directory(
     """The directory containing the .dat files is passed to GIAnT, not the input root."""
     calls = []
 
-    def fake_build(datadr: Path, savedr: Path, **kwargs) -> None:
+    def fake_build(datadr: Path, savedr: Path, **kwargs: float | None) -> None:
+        """Record the call and write an empty trial table.
+
+        Parameters
+        ----------
+        datadr : Path
+            Directory containing the .dat files.
+        savedr : Path
+            Output directory.
+        **kwargs
+            Extra keyword arguments passed to the builder.
+        """
         calls.append((datadr, savedr, kwargs))
         (savedr / TRIAL_TABLE_FILENAME).write_bytes(b"")
 
@@ -40,11 +70,26 @@ def test_builds_trial_table_from_dat_directory(
     assert calls == [(dat_dir, tmp_path / "output", {"max_duration_s": 12.5})]
 
 
-def test_max_duration_defaults_to_none(tmp_path: Path, dat_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_max_duration_defaults_to_none(
+    tmp_path: Path,
+    dat_dir: Path,
+    monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Without ``--max_duration`` the trial table is not trimmed."""
     calls = []
 
-    def fake_build(datadr: Path, savedr: Path, **kwargs) -> None:
+    def fake_build(datadr: Path, savedr: Path, **kwargs: float | None) -> None:
+        """Record the keyword arguments and write an empty trial table.
+
+        Parameters
+        ----------
+        datadr : Path
+            Directory containing the .dat files.
+        savedr : Path
+            Output directory.
+        **kwargs
+            Extra keyword arguments passed to the builder.
+        """
         calls.append(kwargs)
         (savedr / TRIAL_TABLE_FILENAME).write_bytes(b"")
 
@@ -70,7 +115,11 @@ def test_no_dat_files_raises(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
         run_main(tmp_path)
 
 
-def test_missing_trial_table_raises(tmp_path: Path, dat_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_missing_trial_table_raises(
+    tmp_path: Path,
+    dat_dir: Path,
+    monkeypatch: pytest.MonkeyPatch
+) -> None:
     """A run that does not write trial_table.h5 to the output directory fails."""
     monkeypatch.setattr(trials_table, "build_trial_table_slap2", lambda *args, **kwargs: None)
     (tmp_path / "output").mkdir()
