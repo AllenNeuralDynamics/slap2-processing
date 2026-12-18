@@ -19,11 +19,9 @@ version = "0.0.0"
 dependencies = [
     "giant-python @ git+https://github.com/AllenNeuralDynamics/GIAnT-Python.git@v0.1.14",
     "pydantic-settings>=2.6,<3",
-    "torch",
 ]
 
 [project.scripts]
-slap2-smoke-test = "slap2_processing.smoke_test.job:main"
 build-trials = "slap2_processing.preprocessing.trials_table:main"
 
 [dependency-groups]
