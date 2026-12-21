@@ -23,6 +23,7 @@ dependencies = [
 
 [project.scripts]
 build-trials = "slap2_processing.preprocessing.trials_table:main"
+run-motion-correction = "slap2_processing.motion_correction.multiroi_registration:main"
 
 [dependency-groups]
 dev = [
