@@ -16,7 +16,7 @@ def _run_multiroi_registration(settings: MotionCorrectionSettings) -> None:
     """
     execution = ExecutionOptions(
         device=settings.device,
-        max_workers=settings.gpu_workers,
+        gpu_workers=settings.gpu_workers,
         verbose=True
     )
     register_multiroi(settings.trial_table_path, execution=execution)

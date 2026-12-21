@@ -44,7 +44,7 @@ def test_run_registration_passes_settings(
 
     multiroi_registration._run_multiroi_registration(settings)
 
-    execution_options.assert_called_once_with(device="cuda", max_workers=3, verbose=True)
+    execution_options.assert_called_once_with(device="cuda", gpu_workers=3, verbose=True)
     register.assert_called_once_with(tmp_path, execution=execution_options.return_value)
 
 
@@ -54,7 +54,7 @@ def test_main_parses_cli_arguments(mock_giant: tuple[MagicMock, MagicMock], tmp_
 
     main([f"--trial_table_path={tmp_path}", "--device=cuda", "--gpu_workers=2"])
 
-    execution_options.assert_called_once_with(device="cuda", max_workers=2, verbose=True)
+    execution_options.assert_called_once_with(device="cuda", gpu_workers=2, verbose=True)
     register.assert_called_once_with(tmp_path, execution=execution_options.return_value)
 
 
@@ -67,7 +67,7 @@ def test_main_reads_sys_argv_when_no_arguments(
 
     main()
 
-    execution_options.assert_called_once_with(device="auto", max_workers=1, verbose=True)
+    execution_options.assert_called_once_with(device="auto", gpu_workers=1, verbose=True)
     register.assert_called_once_with(tmp_path, execution=execution_options.return_value)
 
 
